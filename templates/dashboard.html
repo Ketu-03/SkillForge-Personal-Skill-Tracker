@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SkillForge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <h2>SkillForge</h2>
+
+        <div>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Main Dashboard -->
+
+    <main class="dashboard-content">
+
+
+        <!-- Welcome -->
+
+        <section class="dashboard-section">
+
+            <h1>
+                Welcome, {{ name }} 👋
+            </h1>
+
+            <p>
+                Track your skills and daily activities.
+            </p>
+
+        </section>
+
+
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Skills
+                </h3>
+
+                <strong>
+                    {{ skills|length }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Progress
+                </h3>
+
+                <strong>
+                    {{ progress }}%
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Day Streak
+                </h3>
+
+                <strong>
+                    {{ streak }} 🔥
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Skills -->
+
+        <section class="dashboard-section">
+
+            <h2>
+                My Skills
+            </h2>
+
+
+            {% if skills %}
+
+
+                {% for skill in skills %}
+
+                <div class="skill-card">
+
+
+                    <div class="skill-header">
+
+
+                        <div>
+
+                            <h3>
+                                {{ skill[1] }}
+                            </h3>
+
+                            <p>
+                                {{ skill[2] }}
+                            </p>
+
+                        </div>
+
+
+                        <strong>
+                            {{ skill_progress[skill[0]] }}%
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="progress-bar">
+
+                        <div class="progress"
+                             data-width="{{ skill_progress[skill[0]] }}">
+                        </div>
+
+                    </div>
+
+
+
+                    <p class="target">
+
+                        Target:
+                        {{ skill[4] }}%
+
+                    </p>
+
+
+                </div>
+
+                {% endfor %}
+
+
+
+                <a href="/add-skill">
+
+                    <button>
+                        Add Another Skill
+                    </button>
+
+                </a>
+
+
+            {% else %}
+
+
+                <div class="empty-card">
+
+                    <p>
+                        You haven't added any skills yet.
+                    </p>
+
+
+                    <a href="/add-skill">
+
+                        <button>
+                            Add Your First Skill
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- Activities -->
+
+        <section class="dashboard-section">
+
+
+            <h2>
+                Today's Activities
+            </h2>
+
+
+            {% if activities %}
+
+
+                {% for activity in activities %}
+
+
+                <div class="activity-card">
+
+
+                    <div class="activity-content">
+
+
+                        <h3>
+                            {{ activity[1] }}
+                        </h3>
+
+
+                        <p>
+                            {{ activity[2] }}
+                        </p>
+
+
+                        <small>
+                            Date: {{ activity[3] }}
+                        </small>
+
+
+                    </div>
+
+
+
+{% if activity[4] == 1 %}
+
+    <span class="completed">
+        ✓ Completed
+    </span>
+
+{% else %}
+
+    <a href="/complete-activity/{{ activity[0] }}">
+
+        <button class="complete-button">
+            Mark Complete
+        </button>
+
+    </a>
+
+{% endif %}
+
+<a href="/edit-activity/{{ activity[0] }}">
+
+    <button type="button">
+        Edit
+    </button>
+
+</a>
+<a href="/delete-activity/{{ activity[0] }}">
+
+    <button type="button">
+        Delete
+    </button>
+
+</a>
+
+                </div>
+
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <div class="empty-card">
+
+                    <p>
+                        No activities added yet.
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <a href="/add-activity">
+
+                <button>
+                    Add Activity
+                </button>
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- Progress Bar JavaScript -->
+
+<script>
+
+    document.querySelectorAll(".progress").forEach(function(bar) {
+
+        const width = bar.getAttribute("data-width");
+
+        bar.style.width = width + "%";
+
+    });
+
+</script>
+
+
+</body>
+
+</html>
