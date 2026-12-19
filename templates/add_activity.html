@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 
@@ -113,4 +114,121 @@
 
 </body>
 
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Activity | SkillForge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <nav class="navbar">
+
+        <h2>SkillForge</h2>
+
+        <div>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="dashboard-content">
+
+        <div class="auth-card">
+
+            <h1>Add Activity</h1>
+
+            <p>
+                Add something you want to accomplish today.
+            </p>
+
+
+            <form method="POST"
+                  action="/add-activity">
+
+
+                <!-- Skill Selection -->
+
+                <label>Skill</label>
+
+                <select name="skill_id" required>
+
+                    <option value="">
+                        -- Select a Skill --
+                    </option>
+
+                    {% for skill in skills %}
+
+                        <option value="{{ skill[0] }}">
+                            {{ skill[1] }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <!-- Activity Name -->
+
+                <label>Activity Name</label>
+
+                <input type="text"
+                       name="activity_name"
+                       placeholder="Example: Practice Python"
+                       required>
+
+
+                <!-- Description -->
+
+                <label>Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Example: Solve 3 Python problems"
+                    rows="4"></textarea>
+
+
+                <!-- Activity Date -->
+
+                <label>Activity Date</label>
+
+                <input type="date"
+                       name="activity_date"
+                       required>
+
+
+                <button type="submit">
+                    Add Activity
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+>>>>>>> origin/main
 </html>
