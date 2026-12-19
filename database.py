@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import sqlite3
 
 DATABASE = "database/skillforge.db"
@@ -513,7 +512,7 @@ def update_activity(
 
     connection.commit()
 
-=======
+    connection.close()
 import sqlite3
 
 DATABASE = "database/skillforge.db"
@@ -1028,5 +1027,4 @@ def update_activity(
 
     connection.commit()
 
->>>>>>> origin/main
     connection.close()
