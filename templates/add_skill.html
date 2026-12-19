@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Skill | SkillForge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <nav class="navbar">
+
+            <h2>SkillForge</h2>
+
+            <div>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </div>
+
+        </nav>
+
+
+        <main class="dashboard-content">
+
+            <div class="auth-card">
+
+                <h1>Add New Skill</h1>
+
+                <p>Track a skill you want to improve.</p>
+
+                <form method="POST" action="/add-skill">
+
+                    <label>Skill Name</label>
+
+                    <input type="text"
+                           name="skill_name"
+                           placeholder="Example: Python"
+                           required>
+
+
+                    <label>Category</label>
+
+                    <input type="text"
+                           name="category"
+                           placeholder="Example: Programming"
+                           required>
+
+
+                    <label>Current Level (%)</label>
+
+                    <input type="number"
+                           name="current_level"
+                           min="0"
+                           max="100"
+                           placeholder="Example: 40"
+                           required>
+
+
+                    <label>Target Level (%)</label>
+
+                    <input type="number"
+                           name="target_level"
+                           min="1"
+                           max="100"
+                           placeholder="Example: 90"
+                           required>
+
+
+                    <button type="submit">
+                        Add Skill
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
