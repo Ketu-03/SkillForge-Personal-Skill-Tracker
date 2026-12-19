@@ -1,37 +1,37 @@
-# 🚀 SkillForge – Personal Skill Growth Tracker
 
-### Track Your Skills. Build Your Future.
+## 📌 About the Project
 
-SkillForge is a web-based Personal Skill Growth Tracker developed to help students manage their technical skills, organize learning activities, and monitor their personal development.
+SkillForge is a web-based Personal Skill Growth Tracker developed using Python and Flask. It helps users organize their learning journey, manage skills, record daily learning activities, and monitor their progress.
 
-## 🎯 Project Overview
+The platform encourages consistent learning and supports personal and professional skill development.
 
-SkillForge provides a centralized platform where users can add skills, set learning goals, manage daily activities, and track their progress through an interactive dashboard.
+## 🌐 Live Demo
+
+**Visit SkillForge:**  
+👉 https://skillforge-personal-skill-tracker-b9o7.onrender.com/
+
+**GitHub Source Code:**  
+👉 https://github.com/Ketu-03/SkillForge-Personal-Skill-Tracker
 
 ## ✨ Features
 
-- User Registration and Login
-- Secure Password Hashing
-- Add and Manage Skills
-- Set Current and Target Skill Levels
-- Create Learning Activities
-- Edit and Delete Activities
-- Mark Activities as Completed
-- Automatic Progress Percentage Calculation
-- Daily Learning Streak Tracking
-- Personalized Dashboard
+- 👤 User Registration and Login
+- 🔐 Secure Password Hashing
+- 🎯 Add and Manage Skills
+- 📝 Record Daily Learning Activities
+- 📊 Track Skill Completion Percentage
+- 🔥 Monitor Daily Learning Streaks
+- 📱 User-Friendly Interface
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| Python | Backend programming |
-| Flask | Web framework |
-| HTML | Page structure |
-| CSS | User interface design |
-| Jinja2 | Dynamic page rendering |
-| SQLite | Database management |
-| Werkzeug | Password hashing |
+| Frontend | HTML, CSS |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Tools | VS Code, Git, GitHub |
+| Deployment | Render |
 
 ## 📂 Project Structure
 
@@ -40,73 +40,70 @@ SkillForge/
 │
 ├── app.py
 ├── database.py
+├── requirements.txt
 ├── database/
-│   └── skillforge.db
-│
-├── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── add_skill.html
-│   └── add_activity.html
-│
 ├── static/
 │   └── css/
 │       └── style.css
-│
-├── requirements.txt
-└── README.md
+└── templates/
+    ├── index.html
+    ├── login.html
+    ├── register.html
+    ├── dashboard.html
+    ├── add_skill.html
+    ├── add_activity.html
+    └── edit_activity.html
 ```
 
-## ⚙️ Installation and Execution
+## ⚙️ Installation and Setup
 
-1. Clone the repository.
+**1. Clone the repository**
 
-2. Install the required packages:
+```bash
+git clone https://github.com/Ketu-03/SkillForge-Personal-Skill-Tracker.git
+```
+
+**2. Open the project folder**
+
+```bash
+cd SkillForge-Personal-Skill-Tracker
+```
+
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the application:
+**4. Run the application**
 
 ```bash
 python app.py
 ```
 
-4. Open your browser and visit:
+**5. Open in your browser**
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## 📊 Progress Tracking
+## 🎯 Project Objective
 
-SkillForge calculates activity completion percentage using:
-
-Progress = (Completed Activities / Total Activities) × 100
-
-It also tracks consecutive learning days through its streak feature.
-
-## 🎓 Project Information
-
-**Project Name:** SkillForge – Personal Skill Growth Tracker
-
-**Domain:** Web Application Development
-
-**Developed Using:** Python Flask and SQLite
-
-**Project Type:** B.Tech CSE PBL Project
+To provide a simple and effective platform for users to organize their learning goals, maintain daily learning records, track skill development, and build consistent learning habits.
 
 ## 🔮 Future Enhancements
 
-- Advanced progress analytics
-- Email notifications
-- Achievement badges
-- AI-based learning recommendations
-- Mobile application support
+- Visual progress charts and analytics
+- Skill recommendations
+- Learning reminders and notifications
+- Exportable progress reports
+- Improved mobile responsiveness
 
-## 🏁 Conclusion
+## 👩‍💻 Developed By
 
-SkillForge encourages students to develop consistent learning habits by providing an organized platform to manage skills, track activities, and monitor personal growth.
+**Keturah Betham**  
+B.Tech – Computer Science and Engineering
+
+## 📄 License
+
+Developed for academic and educational purposes.
